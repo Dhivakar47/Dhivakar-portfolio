@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # The Vite app lives in this subfolder, not at the repository root.
+  base = "dhivakar-portfolio"
+  # node_modules is committed from Windows, so its command-line launchers aren't
+  # executable on Netlify. "npm ci" replaces it with a clean install from
+  # package-lock.json before building.
+  command = "npm ci && npm run build"
+  # Relative to base.
+  publish = "dist"
