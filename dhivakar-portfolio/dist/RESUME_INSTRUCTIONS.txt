@@ -1,0 +1,1 @@
+Replace this file's companion placeholder resume.pdf with your latest resume PDF. The navbar and hero buttons download /resume.pdf.
