@@ -70,10 +70,34 @@ function SectionTitle({ index, eyebrow, title, detail }) {
 function QuoteDivider({ quote, author }) {
   return (
     <motion.div className="quote-divider" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: .35 }}>
+      <div className="quote-feature"><Sparkles size={17} /><span>MINDSET</span></div>
       <span className="quote-mark-large">“</span>
       <blockquote>{quote}</blockquote>
       <small>{author}</small>
+      <span className="quote-corner corner-one" /><span className="quote-corner corner-two" />
     </motion.div>
+  );
+}
+
+function WelcomeCharacter() {
+  return (
+    <motion.svg className="welcome-character" viewBox="0 0 120 120" role="img" aria-label="Animated developer character">
+      <defs>
+        <linearGradient id="charShirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#df684d" /><stop offset="1" stopColor="#d39734" /></linearGradient>
+      </defs>
+      <motion.g animate={{ y: [0, -3, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>
+        <circle cx="60" cy="43" r="23" fill="#d8a27e" />
+        <path d="M38 40c2-20 13-29 27-27 15 2 20 12 17 28-8-8-16-12-26-12-7 0-13 4-18 11z" fill="#292a26" />
+        <motion.ellipse cx="52" cy="43" rx="2" ry="2.5" fill="#292a26" animate={{ ry: [2.5, .2, 2.5] }} transition={{ duration: 3.4, repeat: Infinity }} />
+        <motion.ellipse cx="68" cy="43" rx="2" ry="2.5" fill="#292a26" animate={{ ry: [2.5, .2, 2.5] }} transition={{ duration: 3.4, repeat: Infinity }} />
+        <path d="M55 51c3 2 7 2 10 0" fill="none" stroke="#8b4f3c" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M31 103c4-30 15-42 29-42 16 0 27 13 30 42z" fill="url(#charShirt)" />
+        <motion.path d="M40 72c-10 5-17 13-21 23" fill="none" stroke="#d8a27e" strokeWidth="8" strokeLinecap="round" animate={{ d: ['M40 72c-10 5-17 13-21 23','M40 72c-10 2-15 8-18 17','M40 72c-10 5-17 13-21 23'] }} transition={{ duration: 2.2, repeat: Infinity }} />
+        <motion.path d="M80 72c10 5 17 13 21 23" fill="none" stroke="#d8a27e" strokeWidth="8" strokeLinecap="round" animate={{ d: ['M80 72c10 5 17 13 21 23','M80 72c10 2 15 8 18 17','M80 72c10 5 17 13 21 23'] }} transition={{ duration: 2.2, repeat: Infinity }} />
+      </motion.g>
+      <motion.rect x="42" y="91" width="36" height="24" rx="3" fill="#292a26" stroke="#6d59ad" strokeWidth="2" animate={{ y: [91, 89, 91] }} transition={{ duration: 2.4, repeat: Infinity }} />
+      <motion.circle cx="60" cy="103" r="3" fill="#df684d" animate={{ opacity: [.35, 1, .35] }} transition={{ duration: 1.2, repeat: Infinity }} />
+    </motion.svg>
   );
 }
 
@@ -82,27 +106,67 @@ function CustomCursor() {
   const ringRef = useRef(null);
   useEffect(() => {
     let frame;
-    const move = (event) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-        if (dotRef.current) dotRef.current.style.transform = transform;
-        if (ringRef.current) ringRef.current.style.transform = transform;
-      });
+    let targetElement = null;
+    const pointer = { x: -100, y: -100 };
+    const ring = { x: -100, y: -100 };
+
+    const animateRing = () => {
+      let targetX = pointer.x;
+      let targetY = pointer.y;
+      if (targetElement) {
+        const rect = targetElement.getBoundingClientRect();
+        targetX = rect.left + rect.width / 2;
+        targetY = rect.top + rect.height / 2;
+      }
+      ring.x += (targetX - ring.x) * .14;
+      ring.y += (targetY - ring.y) * .14;
+      if (ringRef.current) ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0)`;
+      frame = requestAnimationFrame(animateRing);
     };
+
+    const move = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      if (dotRef.current) dotRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+    };
+
     const over = (event) => {
       if (!(event.target instanceof Element)) return;
-      ringRef.current?.parentElement?.classList.toggle('is-interactive', Boolean(event.target.closest('a, button, input, textarea')));
+      const interactive = event.target.closest('a, button, input, textarea');
+      targetElement = interactive;
+      ringRef.current?.parentElement?.classList.toggle('is-interactive', Boolean(interactive));
     };
+
+    const out = (event) => {
+      if (!(event.target instanceof Element)) return;
+      const interactive = event.target.closest('a, button, input, textarea');
+      if (interactive && event.relatedTarget instanceof Node && interactive.contains(event.relatedTarget)) return;
+      targetElement = null;
+      ringRef.current?.parentElement?.classList.remove('is-interactive');
+    };
+
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerover', over);
+    window.addEventListener('pointerout', out);
+    frame = requestAnimationFrame(animateRing);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerover', over);
+      window.removeEventListener('pointerout', out);
     };
   }, []);
-  return <div className="custom-cursor" aria-hidden="true"><span ref={ringRef} className="cursor-ring" /><span ref={dotRef} className="cursor-dot" /></div>;
+  return (
+    <div className="custom-cursor" aria-hidden="true">
+      <span ref={ringRef} className="cursor-ring">
+        <span className="cursor-orbit orbit-one" />
+        <span className="cursor-orbit orbit-two" />
+        <span className="cursor-orbit orbit-three" />
+        <span className="cursor-label">GO</span>
+      </span>
+      <span ref={dotRef} className="cursor-dot" />
+    </div>
+  );
 }
 
 function DeveloperScene() {
@@ -343,7 +407,7 @@ function App() {
           <motion.div className="welcome-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="welcome-card" initial={{ opacity: 0, scale: .92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .95 }} transition={{ duration: .35 }}>
               <button className="welcome-close" onClick={closeWelcome} aria-label="Close"><X size={18} /></button>
-              <div className="welcome-photo"><img src={PROFILE.photo} alt="" /></div>
+              <div className="welcome-photo"><WelcomeCharacter /></div>
               <span className="welcome-kicker">A PERSONAL HELLO</span>
               <h2>Hey, welcome<span>!</span></h2>
               <p>Thanks for visiting my portfolio. Take a look around — this space is where I share my work, skills and learning journey.</p>
