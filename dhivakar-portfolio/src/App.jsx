@@ -83,38 +83,39 @@ function WelcomeCharacter() {
   return (
     <motion.svg className="welcome-character" viewBox="0 0 120 120" role="img" aria-label="Animated developer character">
       <defs>
-        <linearGradient id="charShirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#df684d" /><stop offset="1" stopColor="#a84d39" /></linearGradient>
-        <linearGradient id="charLaptop" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#2f3332" /><stop offset="1" stopColor="#171816" /></linearGradient>
+        <radialGradient id="charBg" cx=".35" cy=".25"><stop stopColor="#d7f0ec" /><stop offset="1" stopColor="#91c7bf" /></radialGradient>
+        <radialGradient id="charSkin" cx=".35" cy=".25"><stop stopColor="#f1bd96" /><stop offset=".55" stopColor="#d98d64" /><stop offset="1" stopColor="#b86d50" /></radialGradient>
+        <linearGradient id="charShirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#087f78" /><stop offset="1" stopColor="#054d4a" /></linearGradient>
+        <linearGradient id="charLaptop" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3e4745" /><stop offset="1" stopColor="#171d1c" /></linearGradient>
+        <filter id="charShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#163c39" floodOpacity=".28" /></filter>
       </defs>
-      <motion.g animate={{ y: [0, -2, 0] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}>
-        <ellipse cx="60" cy="110" rx="31" ry="5" fill="rgba(29,29,27,.12)" />
-        <path d="M30 112c3-29 14-43 30-43 17 0 28 14 31 43z" fill="url(#charShirt)" />
-        <path d="M48 68h24v13c-7 5-17 5-24 0z" fill="#d8a27e" />
-        <circle cx="60" cy="43" r="25" fill="#d8a27e" />
-        <circle cx="37" cy="47" r="5" fill="#d8a27e" /><circle cx="83" cy="47" r="5" fill="#d8a27e" />
-        <path d="M37 40c1-18 10-28 24-28 14 0 23 8 24 23-8-7-17-10-28-8-7 1-13 6-20 13z" fill="#292a26" />
-        <path d="M39 31c8-11 22-15 35-10 6 2 10 6 13 11-12-6-24-7-48-1z" fill="#3d3d38" />
-        <g fill="none" stroke="#292a26" strokeWidth="2">
-          <rect x="43" y="39" width="14" height="10" rx="4" /><rect x="63" y="39" width="14" height="10" rx="4" /><path d="M57 43h6" />
+      <circle cx="60" cy="60" r="57" fill="url(#charBg)" />
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2" />
+      <motion.g filter="url(#charShadow)" animate={{ y: [0, -2, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}>
+        <ellipse cx="60" cy="108" rx="27" ry="5" fill="#163c39" fillOpacity=".18" />
+        <path d="M30 112c2-27 13-40 30-40 18 0 29 13 31 40z" fill="url(#charShirt)" />
+        <path d="M48 68h24v15c-7 6-17 6-24 0z" fill="url(#charSkin)" />
+        <circle cx="60" cy="43" r="25" fill="url(#charSkin)" />
+        <ellipse cx="37" cy="47" rx="5" ry="7" fill="#c77859" /><ellipse cx="83" cy="47" rx="5" ry="7" fill="#c77859" />
+        <path d="M36 39c0-18 10-28 24-28 15 0 25 9 25 25-9-8-19-11-30-9-7 1-13 6-19 12z" fill="#242625" />
+        <path d="M39 30c8-10 20-14 33-9 7 3 11 7 14 12-12-5-25-7-47-3z" fill="#3b403d" />
+        <path d="M40 35c5-10 15-16 27-15 8 1 14 4 19 10-13-4-29-3-46 5z" fill="#545954" fillOpacity=".55" />
+        <g fill="none" stroke="#183d3a" strokeWidth="2.2">
+          <rect x="42" y="39" width="15" height="11" rx="5" /><rect x="63" y="39" width="15" height="11" rx="5" /><path d="M57 44h6" />
         </g>
-        <motion.ellipse cx="50" cy="44" rx="1.7" ry="2.2" fill="#292a26" animate={{ ry: [2.2, .2, 2.2] }} transition={{ duration: 3.6, repeat: Infinity }} />
-        <motion.ellipse cx="70" cy="44" rx="1.7" ry="2.2" fill="#292a26" animate={{ ry: [2.2, .2, 2.2] }} transition={{ duration: 3.6, repeat: Infinity }} />
-        <path d="M58 45l-2 7h5" fill="none" stroke="#a96b53" strokeWidth="1.2" strokeLinecap="round" />
-        <path d="M54 56c4 3 8 3 12 0" fill="none" stroke="#8b4f3c" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M42 74c-10 7-16 15-18 25" fill="none" stroke="#d8a27e" strokeWidth="9" strokeLinecap="round" />
-        <path d="M78 74c10 7 16 15 18 25" fill="none" stroke="#d8a27e" strokeWidth="9" strokeLinecap="round" />
-        <motion.g animate={{ rotate: [0, 3, 0] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ transformOrigin: '24px 99px' }}>
-          <circle cx="24" cy="99" r="5" fill="#d8a27e" />
-        </motion.g>
-        <motion.g animate={{ rotate: [0, -3, 0] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ transformOrigin: '96px 99px' }}>
-          <circle cx="96" cy="99" r="5" fill="#d8a27e" />
-        </motion.g>
+        <motion.ellipse cx="50" cy="44" rx="1.7" ry="2.2" fill="#183d3a" animate={{ ry: [2.2, .15, 2.2] }} transition={{ duration: 3.8, repeat: Infinity }} />
+        <motion.ellipse cx="70" cy="44" rx="1.7" ry="2.2" fill="#183d3a" animate={{ ry: [2.2, .15, 2.2] }} transition={{ duration: 3.8, repeat: Infinity }} />
+        <path d="M58 46l-2 7h5" fill="none" stroke="#9a5b48" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M54 56c4 3 8 3 12 0" fill="none" stroke="#7f3f35" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M42 73c-11 8-16 17-18 27" fill="none" stroke="url(#charSkin)" strokeWidth="9" strokeLinecap="round" />
+        <path d="M78 73c11 8 16 17 18 27" fill="none" stroke="url(#charSkin)" strokeWidth="9" strokeLinecap="round" />
+        <circle cx="24" cy="100" r="5" fill="#d98d64" /><circle cx="96" cy="100" r="5" fill="#d98d64" />
       </motion.g>
-      <motion.g animate={{ y: [0, -1, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
-        <path d="M34 91h52l-6 22H40z" fill="url(#charLaptop)" stroke="#5e625f" strokeWidth="1.5" />
-        <path d="M40 94h40l-4 15H44z" fill="#202220" />
-        <motion.circle cx="60" cy="101" r="2.2" fill="#df684d" animate={{ opacity: [.3, 1, .3] }} transition={{ duration: 1.1, repeat: Infinity }} />
-        <path d="M30 113h60l-5 4H35z" fill="#4a4d49" />
+      <motion.g filter="url(#charShadow)" animate={{ y: [0, -1, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
+        <path d="M34 91h52l-6 22H40z" fill="url(#charLaptop)" stroke="#68706d" strokeWidth="1.5" />
+        <path d="M40 94h40l-4 15H44z" fill="#202725" />
+        <motion.circle cx="60" cy="101" r="2.3" fill="#d4a72c" animate={{ opacity: [.25, 1, .25] }} transition={{ duration: 1.1, repeat: Infinity }} />
+        <path d="M30 113h60l-5 4H35z" fill="#59615e" />
       </motion.g>
     </motion.svg>
   );
