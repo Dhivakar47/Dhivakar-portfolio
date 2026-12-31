@@ -79,44 +79,43 @@ function QuoteDivider({ quote, author }) {
   );
 }
 
-function WelcomeCharacter() {
+function WelcomeTeamScene() {
   return (
-    <motion.svg className="welcome-character" viewBox="0 0 120 120" role="img" aria-label="Animated developer character">
+    <motion.svg className="welcome-team" viewBox="0 0 180 105" role="img" aria-label="Animated developers working together">
       <defs>
-        <radialGradient id="charBg" cx=".35" cy=".25"><stop stopColor="#d7f0ec" /><stop offset="1" stopColor="#91c7bf" /></radialGradient>
-        <radialGradient id="charSkin" cx=".35" cy=".25"><stop stopColor="#f1bd96" /><stop offset=".55" stopColor="#d98d64" /><stop offset="1" stopColor="#b86d50" /></radialGradient>
-        <linearGradient id="charShirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#087f78" /><stop offset="1" stopColor="#054d4a" /></linearGradient>
-        <linearGradient id="charLaptop" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3e4745" /><stop offset="1" stopColor="#171d1c" /></linearGradient>
-        <filter id="charShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#163c39" floodOpacity=".28" /></filter>
+        <linearGradient id="teamDesk" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d8a72f" /><stop offset="1" stopColor="#a86d1f" /></linearGradient>
+        <linearGradient id="teamScreen" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#1f6d7a" /><stop offset="1" stopColor="#173447" /></linearGradient>
       </defs>
-      <circle cx="60" cy="60" r="57" fill="url(#charBg)" />
-      <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2" />
-      <motion.g filter="url(#charShadow)" animate={{ y: [0, -2, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}>
-        <ellipse cx="60" cy="108" rx="27" ry="5" fill="#163c39" fillOpacity=".18" />
-        <path d="M30 112c2-27 13-40 30-40 18 0 29 13 31 40z" fill="url(#charShirt)" />
-        <path d="M48 68h24v15c-7 6-17 6-24 0z" fill="url(#charSkin)" />
-        <circle cx="60" cy="43" r="25" fill="url(#charSkin)" />
-        <ellipse cx="37" cy="47" rx="5" ry="7" fill="#c77859" /><ellipse cx="83" cy="47" rx="5" ry="7" fill="#c77859" />
-        <path d="M36 39c0-18 10-28 24-28 15 0 25 9 25 25-9-8-19-11-30-9-7 1-13 6-19 12z" fill="#242625" />
-        <path d="M39 30c8-10 20-14 33-9 7 3 11 7 14 12-12-5-25-7-47-3z" fill="#3b403d" />
-        <path d="M40 35c5-10 15-16 27-15 8 1 14 4 19 10-13-4-29-3-46 5z" fill="#545954" fillOpacity=".55" />
-        <g fill="none" stroke="#183d3a" strokeWidth="2.2">
-          <rect x="42" y="39" width="15" height="11" rx="5" /><rect x="63" y="39" width="15" height="11" rx="5" /><path d="M57 44h6" />
-        </g>
-        <motion.ellipse cx="50" cy="44" rx="1.7" ry="2.2" fill="#183d3a" animate={{ ry: [2.2, .15, 2.2] }} transition={{ duration: 3.8, repeat: Infinity }} />
-        <motion.ellipse cx="70" cy="44" rx="1.7" ry="2.2" fill="#183d3a" animate={{ ry: [2.2, .15, 2.2] }} transition={{ duration: 3.8, repeat: Infinity }} />
-        <path d="M58 46l-2 7h5" fill="none" stroke="#9a5b48" strokeWidth="1.3" strokeLinecap="round" />
-        <path d="M54 56c4 3 8 3 12 0" fill="none" stroke="#7f3f35" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M42 73c-11 8-16 17-18 27" fill="none" stroke="url(#charSkin)" strokeWidth="9" strokeLinecap="round" />
-        <path d="M78 73c11 8 16 17 18 27" fill="none" stroke="url(#charSkin)" strokeWidth="9" strokeLinecap="round" />
-        <circle cx="24" cy="100" r="5" fill="#d98d64" /><circle cx="96" cy="100" r="5" fill="#d98d64" />
+      <rect x="8" y="8" width="164" height="89" rx="15" fill="#f7f3ec" stroke="#d8d2c8" />
+      <path d="M15 80h150" stroke="#d8d2c8" />
+      <path d="M18 78h55l-5 18H23z" fill="url(#teamDesk)" />
+      <path d="M108 78h55l-5 18h-45z" fill="url(#teamDesk)" />
+      <motion.g animate={{ y: [0, -2, 0] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}>
+        <circle cx="43" cy="31" r="12" fill="#c97a57" />
+        <path d="M31 29c1-11 7-17 14-17 8 0 13 5 14 15-6-4-11-6-18-4-4 1-7 3-10 6z" fill="#242625" />
+        <path d="M24 72c2-17 9-26 19-26 11 0 18 9 20 26z" fill="#173447" />
+        <path d="M35 48c-8 5-12 12-14 20" fill="none" stroke="#c97a57" strokeWidth="6" strokeLinecap="round" />
+        <motion.path d="M51 48c8 5 12 12 14 20" fill="none" stroke="#c97a57" strokeWidth="6" strokeLinecap="round" animate={{ d: ['M51 48c8 5 12 12 14 20','M51 48c8 8 10 14 11 21','M51 48c8 5 12 12 14 20'] }} transition={{ duration: 2.1, repeat: Infinity }} />
+        <circle cx="39" cy="31" r="1.3" fill="#242625" /><circle cx="47" cy="31" r="1.3" fill="#242625" />
+        <path d="M40 37c2 1 4 1 6 0" fill="none" stroke="#7f3f35" strokeWidth="1" />
       </motion.g>
-      <motion.g filter="url(#charShadow)" animate={{ y: [0, -1, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
-        <path d="M34 91h52l-6 22H40z" fill="url(#charLaptop)" stroke="#68706d" strokeWidth="1.5" />
-        <path d="M40 94h40l-4 15H44z" fill="#202725" />
-        <motion.circle cx="60" cy="101" r="2.3" fill="#d4a72c" animate={{ opacity: [.25, 1, .25] }} transition={{ duration: 1.1, repeat: Infinity }} />
-        <path d="M30 113h60l-5 4H35z" fill="#59615e" />
+      <motion.g animate={{ y: [0, -2, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: -.8 }}>
+        <circle cx="137" cy="31" r="12" fill="#e2a47c" />
+        <path d="M125 29c1-12 8-18 15-18 8 0 13 6 14 16-6-4-12-6-19-4-4 1-7 3-10 6z" fill="#3b403d" />
+        <path d="M118 72c2-17 9-26 19-26 11 0 18 9 20 26z" fill="#1f6d7a" />
+        <path d="M129 48c-8 5-12 12-14 20" fill="none" stroke="#e2a47c" strokeWidth="6" strokeLinecap="round" />
+        <motion.path d="M145 48c8 5 12 12 14 20" fill="none" stroke="#e2a47c" strokeWidth="6" strokeLinecap="round" animate={{ d: ['M145 48c8 5 12 12 14 20','M145 48c8 8 10 14 11 21','M145 48c8 5 12 12 14 20'] }} transition={{ duration: 2.3, repeat: Infinity }} />
+        <circle cx="133" cy="31" r="1.3" fill="#242625" /><circle cx="141" cy="31" r="1.3" fill="#242625" />
+        <path d="M134 37c2 1 4 1 6 0" fill="none" stroke="#7f3f35" strokeWidth="1" />
       </motion.g>
+      <path d="M55 62h31l-4 15H59z" fill="url(#teamScreen)" stroke="#173447" strokeWidth="1.5" />
+      <path d="M52 77h37l-3 3H55z" fill="#173447" />
+      <motion.rect x="62" y="66" width="15" height="2" rx="1" fill="#d4a72c" animate={{ width: [15, 21, 15] }} transition={{ duration: 2.2, repeat: Infinity }} />
+      <motion.circle cx="71" cy="72" r="1.5" fill="#fff" animate={{ opacity: [.25, 1, .25] }} transition={{ duration: 1.2, repeat: Infinity }} />
+      <path d="M101 62h31l-4 15h-23z" fill="url(#teamScreen)" stroke="#173447" strokeWidth="1.5" />
+      <path d="M98 77h37l-3 3h-31z" fill="#173447" />
+      <motion.rect x="108" y="66" width="15" height="2" rx="1" fill="#d4a72c" animate={{ width: [15, 20, 15] }} transition={{ duration: 2.5, repeat: Infinity }} />
+      <motion.circle cx="117" cy="72" r="1.5" fill="#fff" animate={{ opacity: [.25, 1, .25] }} transition={{ duration: 1.4, repeat: Infinity }} />
     </motion.svg>
   );
 }
@@ -427,7 +426,7 @@ function App() {
           <motion.div className="welcome-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="welcome-card" initial={{ opacity: 0, scale: .92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .95 }} transition={{ duration: .35 }}>
               <button className="welcome-close" onClick={closeWelcome} aria-label="Close"><X size={18} /></button>
-              <div className="welcome-photo"><WelcomeCharacter /></div>
+              <div className="welcome-photo"><WelcomeTeamScene /></div>
               <span className="welcome-kicker">A PERSONAL HELLO</span>
               <h2>Hey, welcome<span>!</span></h2>
               <p>Thanks for visiting my portfolio. Take a look around — this space is where I share my work, skills and learning journey.</p>
